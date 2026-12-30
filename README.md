@@ -1,6 +1,8 @@
 # Rollcall
 
-Use Node 24 and a current Chrome installation. From this directory run `npm ci` and `npm run dev`. Open [the local register](http://localhost:5181). The optional `.env.local` for a synthetic MongoDB session is described in the [root guide](../README.md). The hosted [lecturer demo](https://jntuh-rollcall.vercel.app) keeps changes in the current browser.
+[Open Rollcall](https://jntuh-rollcall.vercel.app) · [Phone and desktop walkthrough](docs/walkthrough.md) · [Lecturer brief](output/pdf/JNTUH-CSE-pilot.pdf) · [Video](output/video/JNTUH-CSE-demo.mp4)
+
+Use Node 24 and a current Chrome installation. From this directory run `npm ci` and `npm run dev`. Open [the local register](http://localhost:5181). The optional `.env.local` for a synthetic MongoDB session is described in the [MongoDB setup](#local-mongodb). The hosted [lecturer demo](https://jntuh-rollcall.vercel.app) keeps changes in the current browser.
 
 ## Demonstrate the register
 
@@ -15,4 +17,28 @@ Use Node 24 and a current Chrome installation. From this directory run `npm ci` 
 
 Run `npm test` for the domain rules or `TEST_MONGODB_URI=mongodb://127.0.0.1:27017 npm test` for isolated MongoDB integration tests too. With a demo server running, `npm run e2e` checks both screen sizes. Set `BASE_URL` for another demo URL and `CAPTURES` for screenshots.
 
-Read the [private service guide](server/README.md) and [host X instructions](../deploy/README.md) before using university infrastructure. Real contacts must be verified by an authorised operator. Delivery is off by default.
+Read the [private service guide](server/README.md) and [host X instructions](deploy/README.md) before using university infrastructure. Real contacts must be verified by an authorised operator. Delivery is off by default.
+
+## Local MongoDB
+
+For a local demonstration with sample data, run a dedicated MongoDB instance on loopback. From a fresh checkout run the following in one terminal.
+
+```sh
+mkdir -p tmp/db
+mongod --bind_ip 127.0.0.1 --port 27129 --dbpath "$PWD/tmp/db"
+```
+
+In a second terminal, copy `.env.example` to `.env.local` if you have no existing configuration, then run `npm run dev`. Omit the MongoDB settings to use browser storage. Keep credentials and university data off Vercel and GitHub.
+
+## Production build and local checks
+
+The following commands use disposable MongoDB test collections and run the built app in demo mode.
+
+```sh
+npm ci
+TEST_MONGODB_URI=mongodb://127.0.0.1:27129 npm test
+npm run build
+APP_MODE=demo npm start
+```
+
+From a second terminal with Chrome installed, run `BASE_URL=http://127.0.0.1:8181 npm run e2e`. For a sample-only Vercel deployment, use this repository root. The [private deployment guide](deploy/README.md) covers server X.

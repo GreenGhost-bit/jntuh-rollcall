@@ -10,7 +10,7 @@ The public demo uses fictional records. Real enrolments, guardian contacts and p
 | `APP_MODE=demo` with `MONGODB_URI` | Isolated sample document per browser session, 24-hour expiry | Sample role switcher | Simulated |
 | `APP_MODE=campus` | Private MongoDB only | Provisioned faculty, student or guardian account | Internal inbox, optionally generic reminders |
 
-For a Vercel presentation, deploy from `campus/attendance`. Leave delivery and campus credentials unset. A dedicated synthetic-data MongoDB database is optional. The app uses browser storage only when the server explicitly signals a local demo. Losing a campus connection does not switch the client to the demo.
+For a Vercel presentation, deploy from the repository root. Leave delivery and campus credentials unset. A dedicated synthetic-data MongoDB database is optional. The app uses browser storage only when the server explicitly signals a local demo. Losing a campus connection does not switch the client to the demo.
 
 ### Campus configuration
 
@@ -33,7 +33,7 @@ Campus mode rejects Vercel, missing settings, public IPs, SRV URLs, proxy option
 1. A campus operator verifies each guardian's identity, relationship, independent contact ownership and permission to receive reminders using the university's approved process. Record the dates. Do not accept addresses entered by students. A staff attestation is required, and the CLI itself does not verify a phone or mailbox.
 2. Prepare a private JSON file outside the repository. Set file permissions to `0600`. Use unique random passphrases of 14–256 characters. Issue student and guardian credentials separately through verified channels. Do not send the guardian secret through the student's account.
 3. Stop worker jobs and perform provisioning during a maintenance window. Start with a faculty coordinator on a clean database. Add sections in the app if needed and supply the relevant IDs when importing additional students. A missing contact should be represented by an empty channel list.
-4. Run the command from `campus/attendance` with the campus environment loaded. Remove the plaintext working file after confirming the import, according to campus policy.
+4. Run the command from the repository root with the campus environment loaded. Remove the plaintext working file after confirming the import, according to campus policy.
 
 ```sh
 node server/provision.js /private/path/roster.json
@@ -71,7 +71,7 @@ A confirmed absence below the configured overall threshold creates an inbox noti
 Run the worker every five minutes from the private host using systemd or cron. Run it first with outbound delivery disabled. For example, when the system supplies the environment and Node is on PATH:
 
 ```text
-*/5 * * * * cd /srv/rollcall && node server/worker.js
+*/5 * * * * cd /srv/jntuh-campus/attendance && node server/worker.js
 ```
 
 With `DELIVERY_ENABLED=false` this only generates inbox notices. Only the private worker can send real reminders. Enable outbound delivery exclusively after campus approval of each provider, recipient routing, sender and message template. Phone and email addresses necessarily reach the selected messaging provider. If no external processing is allowed, keep third-party channels disabled and use an approved internal SMTP relay or the portal alone.
