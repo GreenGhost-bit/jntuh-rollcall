@@ -1,0 +1,20 @@
+[Unit]
+Description=JNTUH Rollcall web service
+After=network-online.target
+
+[Service]
+Type=simple
+User=jntuh-attendance
+WorkingDirectory=/srv/jntuh-campus/attendance
+EnvironmentFile=/etc/jntuh-campus/attendance.env
+ExecStart=/usr/bin/node serve.mjs
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

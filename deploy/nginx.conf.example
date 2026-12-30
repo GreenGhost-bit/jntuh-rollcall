@@ -1,0 +1,16 @@
+# Include within http {}. Replace the host, certificate paths and limits for server X.
+limit_req_zone $binary_remote_addr zone=rollcall_web:10m rate=25r/s;
+server {
+    listen 443 ssl;
+    server_name attendance.campus.example.invalid;
+    ssl_certificate /etc/jntuh-campus/attendance.crt;
+    ssl_certificate_key /etc/jntuh-campus/attendance.key;
+    client_max_body_size 64k;
+    access_log off;
+    location / {
+        limit_req zone=rollcall_web burst=100 nodelay;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_pass http://127.0.0.1:8181;
+    }
+}
