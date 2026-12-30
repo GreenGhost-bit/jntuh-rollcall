@@ -1,6 +1,10 @@
 # Rollcall
 
-[Open Rollcall](https://jntuh-rollcall.vercel.app) · [Phone and desktop walkthrough](docs/walkthrough.md) · [Lecturer brief](output/pdf/JNTUH-CSE-pilot.pdf) · [Video](output/video/JNTUH-CSE-demo.mp4)
+https://github.com/user-attachments/assets/6e367930-e9a8-4239-907d-8a9e4fb01e2a
+
+**Campus demo · 1:14** — Follow an absence from the register to a guardian’s acknowledgement at 0:17 and the student’s attendance target at 0:29. Labbench starts at 0:35.
+
+[Open Rollcall](https://jntuh-rollcall.vercel.app) · [Phone and desktop walkthrough](docs/walkthrough.md) · [Lecturer brief](output/pdf/JNTUH-CSE-pilot.pdf) · [Download MP4](output/video/JNTUH-CSE-demo.mp4?raw=true)
 
 Use Node 24 and a current Chrome installation. From this directory run `npm ci` and `npm run dev`. Open [the local register](http://localhost:5181). The optional `.env.local` for a synthetic MongoDB session is described in the [MongoDB setup](#local-mongodb). The hosted [lecturer demo](https://jntuh-rollcall.vercel.app) keeps changes in the current browser.
 
